@@ -1,0 +1,354 @@
+
+/* =====================================
+   RESUME PAGE
+===================================== */
+
+.resume-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 65px 7%;
+  background: #DDE8C8;
+  color: #354438;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* =====================================
+   RESUME HEADING
+===================================== */
+
+.resume-heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 130px;
+  margin-bottom: 65px;
+}
+
+.resume-background-title {
+  position: absolute;
+  margin: 0;
+  font-size: 85px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.28);
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.resume-heading-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.resume-heading-content h2 {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 700;
+  color: #354438;
+}
+
+.resume-underline {
+  display: block;
+  width: 75px;
+  height: 4px;
+  background-color: #526B3D;
+  border-radius: 5px;
+  margin: 12px auto 0;
+}
+
+/* =====================================
+   EDUCATION AND EXPERIENCE
+===================================== */
+
+.resume-timeline-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 45px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.resume-column {
+  min-width: 0;
+}
+
+.resume-column-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 25px;
+  font-size: 25px;
+  font-weight: 700;
+  color: #354438;
+}
+
+.resume-column-title svg {
+  font-size: 29px;
+  color: #526B3D;
+}
+
+/* Resume Cards */
+
+.resume-card {
+  padding: 28px 30px;
+  margin-bottom: 25px;
+  background-color: #F7F6EF;
+  border: 1px solid rgba(53, 68, 56, 0.10);
+  border-left: 5px solid #526B3D;
+  border-radius: 10px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.resume-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 22px rgba(53, 68, 56, 0.12);
+}
+
+.resume-date {
+  display: inline-block;
+  padding: 7px 13px;
+  margin-bottom: 17px;
+  background-color: #A4B18A;
+  color: #263326;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.resume-card h4 {
+  margin: 0 0 9px;
+  font-size: 21px;
+  line-height: 1.4;
+  color: #354438;
+}
+
+.resume-card h5 {
+  margin: 0 0 15px;
+  font-size: 16px;
+  font-weight: 600;
+  color: #78866B;
+}
+
+.resume-card p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.8;
+  color: #596452;
+}
+
+.resume-empty {
+  padding: 20px;
+  background-color: rgba(247, 246, 239, 0.55);
+  border-radius: 8px;
+  color: #354438;
+}
+
+/* =====================================
+   SKILLS SECTION
+===================================== */
+
+.resume-skills-section {
+  max-width: 1400px;
+  margin: 65px auto 0;
+  padding-top: 35px;
+  border-top: 1px solid rgba(53, 68, 56, 0.22);
+}
+
+.resume-skills-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 30px;
+}
+
+.resume-skill-category {
+  padding: 24px;
+  background-color: rgba(247, 246, 239, 0.55);
+  border-radius: 10px;
+}
+
+.resume-skill-category h4 {
+  margin: 0 0 20px;
+  font-size: 19px;
+  color: #354438;
+}
+
+.resume-skill-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 13px;
+}
+
+.resume-skill-card {
+  min-width: 95px;
+  min-height: 85px;
+  padding: 12px 15px;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+ background-color: #B5C995;
+  border: 1px solid rgba(53, 68, 56, 0.10);
+  border-radius: 9px;
+  color: #354438;
+  transition: all 0.3s ease;
+}
+
+.resume-skill-card:hover {
+  transform: translateY(-4px);
+  background-color: #FFFFFF;
+  box-shadow: 0 5px 15px rgba(53, 68, 56, 0.12);
+}
+
+.resume-brand-image,
+.resume-skill-icon {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto 10px;
+  flex-shrink: 0;
+}
+.resume-brand-icon {
+  font-size: 44px;
+  line-height: 1;
+  display: inline-block;
+  margin-bottom: 10px;
+}
+.resume-skill-card span {
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+/* =====================================
+   DOWNLOAD CV
+===================================== */
+
+.resume-download-section {
+  display: flex;
+  justify-content: center;
+  margin-top: 55px;
+}
+
+.resume-download-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 15px 35px;
+  border: 2px solid #526B3D;
+  border-radius: 35px;
+  color: #354438;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.resume-download-button:hover {
+  background-color: #526B3D;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.resume-status {
+  text-align: center;
+  padding: 80px 20px;
+  color: #354438;
+  font-size: 18px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .resume-page {
+    padding: 55px 5%;
+  }
+
+  .resume-background-title {
+    font-size: 65px;
+  }
+
+  .resume-timeline-grid {
+    gap: 25px;
+  }
+
+  .resume-card {
+    padding: 23px;
+  }
+
+  .resume-skills-grid {
+    gap: 20px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .resume-page {
+    padding: 40px 6%;
+  }
+
+  .resume-heading {
+    min-height: 100px;
+    margin-bottom: 40px;
+  }
+
+  .resume-background-title {
+    font-size: 42px;
+    letter-spacing: 2px;
+  }
+
+  .resume-heading-content h2 {
+    font-size: 28px;
+  }
+
+  .resume-timeline-grid {
+    grid-template-columns: 1fr;
+    gap: 25px;
+  }
+
+  .resume-column-title {
+    font-size: 22px;
+  }
+
+  .resume-card {
+    padding: 22px;
+  }
+
+  .resume-card h4 {
+    font-size: 19px;
+  }
+
+  .resume-skills-section {
+    margin-top: 40px;
+  }
+
+  .resume-skills-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .resume-skill-category {
+    padding: 18px;
+  }
+
+  .resume-skill-card {
+    min-width: 85px;
+    flex: 1 1 85px;
+  }
+
+  .resume-download-section {
+    margin-top: 35px;
+  }
+}

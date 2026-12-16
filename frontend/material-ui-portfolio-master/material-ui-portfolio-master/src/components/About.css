@@ -1,0 +1,291 @@
+
+/* =========================================
+   ABOUT ME PAGE
+========================================= */
+
+.about-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 65px 7%;
+  background: #DDE8C8 !important;
+  color: #354438;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* =========================================
+   MAIN TWO COLUMN LAYOUT
+========================================= */
+
+.about-container {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 65px;
+  align-items: start;
+  max-width: 1150px;
+  margin: 0 auto;
+}
+
+/* =========================================
+   ANIMATED ABOUT ME HEADING
+========================================= */
+
+.about-section-heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 125px;
+  margin-bottom: 25px;
+}
+
+.about-background-title {
+  position: absolute;
+  margin: 0;
+  font-size: 85px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.55);
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  z-index: 0;
+
+  animation: aboutTitleAnimation 3s ease-in-out infinite alternate;
+}
+
+.about-heading-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.about-heading-content h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #354438;
+}
+
+.about-underline {
+  display: block;
+  width: 65px;
+  height: 4px;
+  background-color: #788F5B;
+  border-radius: 5px;
+  margin: 12px auto 0;
+}
+
+/* ABOUT ME animation */
+
+@keyframes aboutTitleAnimation {
+  from {
+    opacity: 0.35;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0.85;
+    transform: translateY(-8px);
+  }
+}
+
+/* =========================================
+   LEFT COLUMN - INTRODUCTION
+========================================= */
+
+.about-introduction {
+  padding-top: 5px;
+}
+
+.about-intro-title {
+  font-size: 32px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #354438;
+  margin: 0 0 28px;
+  white-space: nowrap;
+}
+
+.about-description {
+  font-size: 19px;
+  line-height: 1.9;
+  color: #354438;
+  white-space: pre-line;
+  margin: 0;
+}
+
+/* =========================================
+   RIGHT COLUMN - PERSONAL INFORMATION
+========================================= */
+
+.about-personal-info {
+  padding-top: 150px;
+}
+
+.about-info-item {
+  display: grid;
+  grid-template-columns: 85px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 19px 0;
+  border-bottom: 1px solid rgba(53, 68, 56, 0.2);
+  font-size: 18px;
+}
+
+.about-label {
+  color: #354438;
+  font-weight: 700;
+  text-align: left;
+}
+
+.about-value,
+.about-email {
+  color: #354438;
+  font-size: 18px;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.about-email {
+  color: #526B3D;
+  text-decoration: none;
+}
+
+.about-email:hover {
+  text-decoration: underline;
+}
+
+/* =========================================
+   DOWNLOAD CV BUTTON
+========================================= */
+
+.about-download-btn {
+  display: inline-block;
+  margin-top: 35px;
+  padding: 15px 35px;
+  background-color: #A3B879;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 16px;
+  font-weight: 600;
+  border-radius: 30px;
+  border: 2px solid #A3B879;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.about-download-btn:hover {
+  background-color: #B5C995;
+  border-color: #718A50;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   LOADING AND ERROR
+========================================= */
+
+.about-status {
+  text-align: center;
+  padding: 80px 20px;
+  color: #354438;
+  font-size: 18px;
+}
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+.about-intro-title {
+  font-size: 25px;
+  white-space: normal;
+}
+@media (max-width: 900px) {
+
+  .about-page {
+    padding: 55px 5%;
+  }
+
+  .about-container {
+    gap: 35px;
+  }
+
+  .about-background-title {
+    font-size: 65px;
+  }
+
+  .about-intro-title {
+    font-size: 30px;
+  }
+
+  .about-description {
+    font-size: 17px;
+  }
+
+  .about-personal-info {
+    padding-top: 125px;
+  }
+
+}
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 650px) {
+    .about-intro-title {
+    font-size: 24px;
+    white-space: normal;
+  }
+
+  .about-page {
+    padding: 40px 6%;
+  }
+
+  .about-container {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .about-section-heading {
+    min-height: 95px;
+    margin-bottom: 25px;
+  }
+
+  .about-background-title {
+    font-size: 43px;
+    letter-spacing: 2px;
+  }
+
+  .about-heading-content h2 {
+    font-size: 27px;
+  }
+
+  .about-intro-title {
+    font-size: 27px;
+  }
+
+  .about-description {
+    font-size: 16px;
+    line-height: 1.8;
+  }
+
+  .about-personal-info {
+    padding-top: 0;
+  }
+
+  .about-info-item {
+    grid-template-columns: 85px minmax(0, 1fr);
+    font-size: 16px;
+  }
+
+  .about-value,
+  .about-email {
+    font-size: 16px;
+  }
+
+  .about-download-btn {
+    margin-top: 25px;
+  }
+
+}

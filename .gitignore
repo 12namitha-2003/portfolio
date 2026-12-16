@@ -1,0 +1,16 @@
+portfolio/
+│
+├── .gitignore          ← CREATE HERE
+│
+├── frontend/
+│   └── material-ui-portfolio-master/
+│       └── material-ui-portfolio-master/
+│           ├── package.json
+│           └── src/
+│
+└── backend/
+    ├── manage.py
+    ├── portcore/
+    ├── analytics/
+    ├── home/
+    └── requirements.txt

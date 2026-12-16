@@ -1,0 +1,328 @@
+
+/* =====================================
+   WHAT I DO PAGE
+===================================== */
+
+.whatido-page {
+  min-height: 100vh;
+  width: 100%;
+  padding: 65px 7%;
+  background: #DDE8C8;
+  color: #354438;
+  box-sizing: border-box;
+  font-family: inherit;
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.whatido-heading {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 130px;
+  margin-bottom: 60px;
+}
+
+.whatido-background-title {
+  position: absolute;
+  margin: 0;
+  font-size: 85px;
+  font-weight: 800;
+  letter-spacing: 5px;
+  color: rgba(255, 255, 255, 0.42);
+  text-align: center;
+  white-space: nowrap;
+  user-select: none;
+  animation: servicesAnimation 3s ease-in-out infinite alternate;
+}
+
+.whatido-heading-content {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+
+.whatido-heading-content h2 {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 700;
+  color: #354438;
+}
+
+.whatido-underline {
+  display: block;
+  width: 75px;
+  height: 4px;
+  background-color: #718A50;
+  border-radius: 5px;
+  margin: 12px auto 0;
+}
+
+@keyframes servicesAnimation {
+  from {
+    opacity: 0.4;
+    transform: translateY(0);
+  }
+
+  to {
+    opacity: 0.9;
+    transform: translateY(-8px);
+  }
+}
+
+/* =====================================
+   SERVICES GRID
+===================================== */
+
+.whatido-services {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 55px;
+  row-gap: 45px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.whatido-service {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  padding: 5px;
+  transition: transform 0.3s ease;
+}
+
+.whatido-service:hover {
+  transform: translateY(-4px);
+}
+
+/* Icon Box */
+
+.whatido-icon-box {
+  flex-shrink: 0;
+  width: 85px;
+  height: 85px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(83, 107, 69, 0.12);
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.whatido-icon {
+  font-size: 38px !important;
+  color: #526B3D;
+}
+
+.whatido-service:hover .whatido-icon-box {
+  background-color: #718A50;
+  transform: translateY(-2px);
+}
+
+.whatido-service:hover .whatido-icon {
+  color: #FFFFFF;
+}
+
+/* Service Content */
+
+.whatido-service-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.whatido-service-content h3 {
+  margin: 0 0 12px;
+  font-size: 21px;
+  line-height: 1.4;
+  font-weight: 700;
+  color: #354438;
+}
+
+.whatido-service-content p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.8;
+  color: #52614F;
+}
+
+/* =====================================
+   CODING PROFILE LINKS
+===================================== */
+
+.whatido-profiles {
+  max-width: 1200px;
+  margin: 65px auto 0;
+  padding-top: 30px;
+  border-top: 1px solid rgba(53, 68, 56, 0.2);
+}
+
+.whatido-profiles h3 {
+  font-size: 24px;
+  color: #354438;
+  margin: 0 0 22px;
+}
+
+.whatido-profile-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+.whatido-profile-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 175px;
+  padding: 13px 18px;
+  background-color: rgba(255, 255, 255, 0.48);
+  border: 1px solid rgba(83, 107, 69, 0.15);
+  border-radius: 10px;
+  color: #354438;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.whatido-profile-link:hover {
+  background-color: #718A50;
+  border-color: #718A50;
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.whatido-profile-icon {
+  width: 36px;
+  height: 36px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 8px;
+  background-color: #B5C995;
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.whatido-profile-icon svg {
+  font-size: 21px;
+}
+
+.whatido-external {
+  margin-left: auto;
+  font-size: 18px !important;
+}
+
+/* Loading and Error */
+
+.whatido-status {
+  text-align: center;
+  padding: 80px 20px;
+  color: #354438;
+  font-size: 18px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .whatido-page {
+    padding: 55px 5%;
+  }
+
+  .whatido-background-title {
+    font-size: 65px;
+  }
+
+  .whatido-services {
+    column-gap: 30px;
+    row-gap: 35px;
+  }
+
+  .whatido-icon-box {
+    width: 70px;
+    height: 70px;
+  }
+
+  .whatido-icon {
+    font-size: 32px !important;
+  }
+
+  .whatido-service-content h3 {
+    font-size: 19px;
+  }
+
+  .whatido-service-content p {
+    font-size: 15px;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 650px) {
+  .whatido-page {
+    padding: 40px 6%;
+  }
+
+  .whatido-heading {
+    min-height: 100px;
+    margin-bottom: 40px;
+  }
+
+  .whatido-background-title {
+    font-size: 42px;
+    letter-spacing: 2px;
+  }
+
+  .whatido-heading-content h2 {
+    font-size: 27px;
+  }
+
+  .whatido-services {
+    grid-template-columns: 1fr;
+    row-gap: 30px;
+  }
+
+  .whatido-service {
+    gap: 16px;
+  }
+
+  .whatido-icon-box {
+    width: 62px;
+    height: 62px;
+  }
+
+  .whatido-icon {
+    font-size: 28px !important;
+  }
+
+  .whatido-service-content h3 {
+    font-size: 18px;
+    margin-bottom: 7px;
+  }
+
+  .whatido-service-content p {
+    font-size: 14px;
+    line-height: 1.7;
+  }
+
+  .whatido-profiles {
+    margin-top: 40px;
+  }
+
+  .whatido-profile-links {
+    flex-direction: column;
+  }
+
+  .whatido-profile-link {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
