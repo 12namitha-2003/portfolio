@@ -17,7 +17,7 @@ import {
   Paper,
 } from "@material-ui/core";
 
-const API_BASE_URL = "http://localhost:8000";
+import { API_BASE_URL } from "../services/adminApi";
 
 function getCookie(name) {
   const cookies = document.cookie ? document.cookie.split(";") : [];

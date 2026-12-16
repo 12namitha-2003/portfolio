@@ -1,8 +1,8 @@
-
+import { API_BASE_URL } from "../services/adminApi";
 import React, { useEffect, useState } from "react";
 import "./About.css";
 
-const API_BASE_URL = "http://127.0.0.1:8000";
+const response = await fetch(`${API_BASE_URL}/api/about/`);
 
 function About() {
   const [aboutData, setAboutData] = useState(null);

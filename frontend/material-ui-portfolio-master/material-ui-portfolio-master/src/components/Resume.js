@@ -12,7 +12,7 @@ import MemoryIcon from "@material-ui/icons/Memory";
 import AccountTreeIcon from "@material-ui/icons/AccountTree";
 
 // Django API
-const API_BASE_URL = "http://127.0.0.1:8000";
+import { API_BASE_URL } from "../services/adminApi";
 
 // Devicon classes and Simple Icons fallbacks
 const skillIcons = {

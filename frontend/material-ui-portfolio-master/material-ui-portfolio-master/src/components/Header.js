@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import Box from "@material-ui/core/Box";
 import Typography from "@material-ui/core/Typography";
 import { TypeAnimation } from "react-type-animation";
+import { API_BASE_URL } from "../services/adminApi";
 
 const Header = () => {
   const [homeData, setHomeData] = useState(null);
@@ -10,7 +11,7 @@ const Header = () => {
   useEffect(() => {
     const fetchHomeContent = async () => {
       try {
-        const response = await fetch("http://127.0.0.1:8000/api/home/");
+      const response = await fetch(`${API_BASE_URL}/api/home/`);
 
         if (!response.ok) {
           throw new Error("Unable to fetch Home page content");

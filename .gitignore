@@ -1,16 +1,15 @@
-portfolio/
-│
-├── .gitignore          ← CREATE HERE
-│
-├── frontend/
-│   └── material-ui-portfolio-master/
-│       └── material-ui-portfolio-master/
-│           ├── package.json
-│           └── src/
-│
-└── backend/
-    ├── manage.py
-    ├── portcore/
-    ├── analytics/
-    ├── home/
-    └── requirements.txt
+
+# Backend environment and database
+.env
+.env.*
+!.env.example
+db.sqlite3
+backend/db.sqlite3
+backend/media/
+backend/portfolio_backup.json
+backend/venv/
+__pycache__/
+*.py[cod]
+
+# Cloudinary and local development files
+*.log

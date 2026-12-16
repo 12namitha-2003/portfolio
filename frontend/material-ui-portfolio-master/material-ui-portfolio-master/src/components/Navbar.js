@@ -1,4 +1,4 @@
-
+import { API_BASE_URL } from "../services/adminApi";
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 
@@ -113,8 +113,7 @@ const [profileImage, setProfileImage] = useState("");
  useEffect(() => {
   const fetchProfilePhoto = async () => {
     try {
-      const response = await fetch("http://127.0.0.1:8000/api/profile-photo/");
-
+     const response = await fetch(`${API_BASE_URL}/api/profile-photo/`);
       if (!response.ok) {
         throw new Error("Profile photo API failed");
       }
