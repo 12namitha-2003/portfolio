@@ -1,8 +1,7 @@
-import { API_BASE_URL } from "../services/adminApi";
-import React, { useEffect, useState } from "react";
-import "./About.css";
 
-const response = await fetch(`${API_BASE_URL}/api/about/`);
+import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../services/adminApi";
+import "./About.css";
 
 function About() {
   const [aboutData, setAboutData] = useState(null);
@@ -20,11 +19,9 @@ function About() {
 
         const data = await response.json();
         setAboutData(data);
-
       } catch (err) {
         console.error("About API error:", err);
         setError(err.message);
-
       } finally {
         setLoading(false);
       }
@@ -53,44 +50,29 @@ function About() {
 
   return (
     <section className="about-page">
-
       <div className="about-container">
-
-        {/* Left Column: Introduction */}
         <div className="about-introduction">
-
-          {/* Animated Heading */}
           <div className="about-section-heading">
-
-            <h1 className="about-background-title">
-              ABOUT ME
-            </h1>
+            <h1 className="about-background-title">ABOUT ME</h1>
 
             <div className="about-heading-content">
               <h2>{aboutData.heading}</h2>
               <span className="about-underline"></span>
             </div>
-
           </div>
 
-          {/* Introduction Title */}
           <h3 className="about-intro-title">
             {aboutData.intro_title}
           </h3>
 
-          {/* Introduction Description */}
           <p className="about-description">
             {aboutData.short_intro}
           </p>
-
         </div>
 
-        {/* Right Column: Personal Information */}
         <div className="about-personal-info">
-
           <div className="about-info-item">
             <span className="about-label">Name:</span>
-
             <span className="about-value">
               {aboutData.full_name}
             </span>
@@ -98,7 +80,6 @@ function About() {
 
           <div className="about-info-item">
             <span className="about-label">Email:</span>
-
             <a
               href={`mailto:${aboutData.email}`}
               className="about-email"
@@ -109,13 +90,11 @@ function About() {
 
           <div className="about-info-item">
             <span className="about-label">From:</span>
-
             <span className="about-value">
               {aboutData.location}
             </span>
           </div>
 
-          {/* Download CV */}
           {aboutData.cv_file && (
             <a
               href={aboutData.cv_file}
@@ -127,11 +106,8 @@ function About() {
               Download CV
             </a>
           )}
-
         </div>
-
       </div>
-
     </section>
   );
 }
