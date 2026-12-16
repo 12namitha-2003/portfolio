@@ -8,27 +8,29 @@ function About() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  useEffect(() => {
-    const fetchAboutContent = async () => {
-      try {
-     
+useEffect(() => {
+  const fetchAboutContent = async () => {
+    try {
+      const response = await fetch(`${API_BASE_URL}/api/about/`);
 
-        if (!response.ok) {
-          throw new Error("Unable to load About Me content.");
-        }
-
-        const data = await response.json();
-        setAboutData(data);
-      } catch (err) {
-        console.error("About API error:", err);
-        setError(err.message);
-      } finally {
-        setLoading(false);
+      if (!response.ok) {
+        throw new Error("Unable to load About Me content.");
       }
-    };
 
-    fetchAboutContent();
-  }, []);
+      const data = await response.json();
+      setAboutData(data);
+
+    } catch (err) {
+      console.error("About API error:", err);
+      setError(err.message);
+
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchAboutContent();
+}, []);
 
   if (loading) {
     return (
