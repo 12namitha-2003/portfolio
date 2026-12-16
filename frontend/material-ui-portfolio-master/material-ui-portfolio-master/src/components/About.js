@@ -11,7 +11,7 @@ function About() {
   useEffect(() => {
     const fetchAboutContent = async () => {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/about/`);
+     
 
         if (!response.ok) {
           throw new Error("Unable to load About Me content.");
