@@ -1,11 +1,10 @@
-
 import React, { useEffect, useState } from "react";
 
 import {
   Button,
   CircularProgress,
   Typography,
-} from "@material-ui/core";;
+} from "@material-ui/core";
 
 import {
   Dashboard as DashboardIcon,
@@ -36,7 +35,6 @@ import AboutEditor from "./pages/AboutEditor";
 import WhatIDoEditor from "./pages/WhatIDoEditor";
 import ResumeEditor from "./pages/ResumeEditor";
 import PortfolioEditor from "./pages/PortfolioEditor";
-
 import AnalyticsPage from "./pages/AnalyticsPage";
 
 const menuItems = [
