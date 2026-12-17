@@ -11,7 +11,10 @@ import ListItem from "@material-ui/core/ListItem";
 import ListItemIcon from "@material-ui/core/ListItemIcon";
 import ListItemText from "@material-ui/core/ListItemText";
 import Divider from "@material-ui/core/Divider";
+import IconButton from "@material-ui/core/IconButton";
+import useMediaQuery from "@material-ui/core/useMediaQuery";
 
+import MenuIcon from "@material-ui/icons/Menu";
 import HomeIcon from "@material-ui/icons/Home";
 import PersonIcon from "@material-ui/icons/Person";
 import BuildIcon from "@material-ui/icons/Build";
@@ -24,25 +27,40 @@ import { makeStyles } from "@material-ui/core/styles";
 const FALLBACK_PROFILE_IMAGE =
   "https://res.cloudinary.com/ku7lzsij/image/upload/f_auto,q_auto,w_400/v1797508801/media/profile/profile-photo_rAVzVq2.png";
 
-// Optimize Cloudinary images automatically.
 function optimizeImageUrl(url) {
   if (!url) return FALLBACK_PROFILE_IMAGE;
 
   if (url.includes("res.cloudinary.com") && url.includes("/upload/")) {
-    return url.replace(
-      "/upload/",
-      "/upload/f_auto,q_auto,w_400/"
-    );
+    return url.replace("/upload/", "/upload/f_auto,q_auto,w_400/");
   }
 
   return url;
 }
 
-const useStyles = makeStyles(() => ({
+const useStyles = makeStyles((theme) => ({
   drawerPaper: {
     width: 280,
     backgroundColor: "#B5C9A8",
     borderRight: "1px solid #AEB9A5",
+  },
+
+  menuButton: {
+    display: "none",
+    position: "fixed",
+    top: 15,
+    left: 15,
+    zIndex: theme.zIndex.drawer + 1,
+    backgroundColor: "#C5CDBB",
+    color: "#172B24",
+    boxShadow: "0 2px 8px rgba(0,0,0,0.2)",
+
+    "&:hover": {
+      backgroundColor: "#AEB9A5",
+    },
+
+    [theme.breakpoints.down("sm")]: {
+      display: "flex",
+    },
   },
 
   sidebarHeader: {
@@ -66,6 +84,11 @@ const useStyles = makeStyles(() => ({
 
     "&:hover": {
       boxShadow: "0 0 25px rgba(53, 75, 42, 0.75)",
+    },
+
+    [theme.breakpoints.down("sm")]: {
+      width: "135px",
+      height: "135px",
     },
   },
 
@@ -124,7 +147,9 @@ const Navbar = () => {
   const classes = useStyles();
   const location = useLocation();
 
-  // Display the existing image immediately.
+  const isMobile = useMediaQuery("(max-width: 960px)");
+  const [mobileOpen, setMobileOpen] = useState(false);
+
   const [profileImage, setProfileImage] = useState(
     FALLBACK_PROFILE_IMAGE
   );
@@ -161,56 +186,78 @@ const Navbar = () => {
     };
   }, []);
 
+  const handleMenuClose = () => {
+    setMobileOpen(false);
+  };
+
   return (
-    <Drawer
-      variant="permanent"
-      anchor="left"
-      classes={{
-        paper: classes.drawerPaper,
-      }}
-    >
-      <Box>
-        <Box className={classes.sidebarHeader}>
-          <img
-            src={profileImage}
-            alt="Profile"
-            className={classes.profileImage}
-            loading="eager"
-            decoding="async"
-            onError={() => {
-              setProfileImage(FALLBACK_PROFILE_IMAGE);
-            }}
-          />
-        </Box>
+    <>
+      {isMobile && (
+        <IconButton
+          className={classes.menuButton}
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open navigation menu"
+        >
+          <MenuIcon />
+        </IconButton>
+      )}
 
-        <Divider className={classes.divider} />
-
-        <List className={classes.menuList}>
-          {menuItems.map((item) => (
-            <ListItem
-              button
-              key={item.listPath}
-              component={Link}
-              to={item.listPath}
-              selected={location.pathname === item.listPath}
-              classes={{
-                root: classes.listItem,
-                selected: classes.selected,
+      <Drawer
+        variant={isMobile ? "temporary" : "permanent"}
+        anchor="left"
+        open={!isMobile || mobileOpen}
+        onClose={handleMenuClose}
+        classes={{
+          paper: classes.drawerPaper,
+        }}
+        ModalProps={{
+          keepMounted: true,
+        }}
+      >
+        <Box>
+          <Box className={classes.sidebarHeader}>
+            <img
+              src={profileImage}
+              alt="Profile"
+              className={classes.profileImage}
+              loading="eager"
+              decoding="async"
+              onError={() => {
+                setProfileImage(FALLBACK_PROFILE_IMAGE);
               }}
-            >
-              <ListItemIcon className={classes.listIcon}>
-                {item.listIcon}
-              </ListItemIcon>
+            />
+          </Box>
 
-              <ListItemText
-                primary={item.listText}
-                className={classes.listText}
-              />
-            </ListItem>
-          ))}
-        </List>
-      </Box>
-    </Drawer>
+          <Divider className={classes.divider} />
+
+          <List className={classes.menuList}>
+            {menuItems.map((item) => (
+              <ListItem
+                button
+                key={item.listPath}
+                component={Link}
+                to={item.listPath}
+                selected={location.pathname === item.listPath}
+                onClick={handleMenuClose}
+                classes={{
+                  root: classes.listItem,
+                  selected: classes.selected,
+                }}
+              >
+                <ListItemIcon className={classes.listIcon}>
+                  {item.listIcon}
+                </ListItemIcon>
+
+                <ListItemText
+                  primary={item.listText}
+                  className={classes.listText}
+                />
+              </ListItem>
+            ))}
+          </List>
+        </Box>
+      </Drawer>
+    </>
   );
 };
 
