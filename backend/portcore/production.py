@@ -37,6 +37,9 @@ if not DATABASE_URL:
 
 db_url = urlparse(DATABASE_URL)
 
+if not db_url.hostname or not db_url.path:
+    raise ValueError("Invalid DATABASE_URL.")
+
 db_options = dict(parse_qsl(db_url.query))
 db_options.setdefault("sslmode", "require")
 
@@ -49,7 +52,12 @@ DATABASES = {
         "HOST": db_url.hostname,
         "PORT": db_url.port or 5432,
         "OPTIONS": db_options,
+
+        # Serverless connection handling
         "CONN_MAX_AGE": 0,
+
+        # Required for compatibility with transaction pooling
+        "DISABLE_SERVER_SIDE_CURSORS": True,
     }
 }
 
@@ -142,3 +150,18 @@ SECURE_SSL_REDIRECT = False
 SECURE_CONTENT_TYPE_NOSNIFF = True
 
 X_FRAME_OPTIONS = "DENY"
+
+
+
+# =====================================================
+# REDIS CACHE - UPSTASH
+# =====================================================
+
+CACHES = {
+    "default": {
+        "BACKEND": "portcore.upstash_cache.UpstashCache",
+        "LOCATION": os.getenv("UPSTASH_REDIS_REST_URL"),
+        "TIMEOUT": 600,
+        "KEY_PREFIX": "namitha_portfolio",
+    }
+}

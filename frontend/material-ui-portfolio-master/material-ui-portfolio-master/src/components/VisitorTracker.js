@@ -43,13 +43,16 @@ function VisitorTracker() {
 
   useEffect(() => {
     if (
-  location.pathname.includes("/my-dashboard") ||
-  location.pathname.includes("/manage")
-) {
-  return;
-}
+      location.pathname.includes("/my-dashboard") ||
+      location.pathname.includes("/manage")
+    ) {
+      return;
+    }
 
-    const trackVisit = async () => {
+    let timeoutId;
+    let idleCallbackId;
+
+    const trackVisit = () => {
       const payload = {
         visitor_id: getVisitorId(),
         page: location.pathname,
@@ -58,34 +61,39 @@ function VisitorTracker() {
         referrer: document.referrer || "",
       };
 
-      console.log("Visitor tracking payload:", payload);
-
-      try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/analytics/track/`,
-          {
-            method: "POST",
-            headers: {
-              "Content-Type": "application/json",
-            },
-            body: JSON.stringify(payload),
-          }
-        );
-
-        const responseData = await response.json();
-
-        console.log("Tracking HTTP status:", response.status);
-        console.log("Tracking server response:", responseData);
-
-        if (!response.ok) {
-          console.error("Visitor tracking rejected:", responseData);
-        }
-      } catch (error) {
+      fetch(`${API_BASE_URL}/api/analytics/track/`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(payload),
+        keepalive: true,
+      }).catch((error) => {
         console.error("Visitor tracking failed:", error);
-      }
+      });
     };
 
-    trackVisit();
+    // Send analytics when the browser is idle.
+    if ("requestIdleCallback" in window) {
+      idleCallbackId = window.requestIdleCallback(trackVisit, {
+        timeout: 2500,
+      });
+    } else {
+      timeoutId = setTimeout(trackVisit, 1200);
+    }
+
+    return () => {
+      if (timeoutId) {
+        clearTimeout(timeoutId);
+      }
+
+      if (
+        idleCallbackId !== undefined &&
+        "cancelIdleCallback" in window
+      ) {
+        window.cancelIdleCallback(idleCallbackId);
+      }
+    };
   }, [location.pathname]);
 
   return null;
