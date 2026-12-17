@@ -16,7 +16,6 @@ import {
   Chip,
   Switch,
   FormControlLabel,
-  Divider,
   CircularProgress,
   Snackbar,
   makeStyles,

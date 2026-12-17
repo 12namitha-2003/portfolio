@@ -10,7 +10,6 @@ import {
   Typography,
   Switch,
   FormControlLabel,
-  Divider,
 } from "@material-ui/core";
 
 import { adminRequest } from "../../services/adminApi";

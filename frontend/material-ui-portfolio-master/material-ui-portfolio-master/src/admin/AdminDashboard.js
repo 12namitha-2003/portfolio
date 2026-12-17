@@ -2,11 +2,10 @@
 import React, { useEffect, useState } from "react";
 
 import {
-  Box,
   Button,
   CircularProgress,
   Typography,
-} from "@material-ui/core";
+} from "@material-ui/core";;
 
 import {
   Dashboard as DashboardIcon,
@@ -15,7 +14,6 @@ import {
   Code as CodeIcon,
   Description as ResumeIcon,
   Folder as PortfolioIcon,
-  Mail as ContactIcon,
   BarChart as AnalyticsIcon,
   ExitToApp as LogoutIcon,
   AccountCircle as AccountCircleIcon,

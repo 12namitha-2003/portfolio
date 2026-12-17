@@ -18,7 +18,6 @@ import {
   DialogTitle,
   DialogContent,
   IconButton,
-  Chip,
   makeStyles,
 } from "@material-ui/core";
 

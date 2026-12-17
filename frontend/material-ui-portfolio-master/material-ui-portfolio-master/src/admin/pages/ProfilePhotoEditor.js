@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect, useState, useCallback } from "react";
 
 import {
   Box,
@@ -15,11 +15,9 @@ import {
   Image as ImageIcon,
 } from "@material-ui/icons";
 
-import { adminRequest } from "../../services/adminApi";
-import { API_BASE_URL } from "../../services/adminApi";
+import { adminRequest, API_BASE_URL } from "../../services/adminApi";
 
 function ProfilePhotoEditor() {
-  const [photo, setPhoto] = useState("");
   const [preview, setPreview] = useState("");
   const [updatedAt, setUpdatedAt] = useState("");
   const [selectedFile, setSelectedFile] = useState(null);
@@ -29,17 +27,13 @@ function ProfilePhotoEditor() {
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
 
-  useEffect(() => {
-    loadProfilePhoto();
-  }, []);
-
   const getImageUrl = (url) => {
     if (!url) return "";
     if (url.startsWith("http")) return url;
     return `${API_BASE_URL}${url}`;
   };
 
-  const loadProfilePhoto = async () => {
+  const loadProfilePhoto = useCallback(async () => {
     try {
       setLoading(true);
       setError("");
@@ -50,17 +44,18 @@ function ProfilePhotoEditor() {
 
       const imageUrl = getImageUrl(data.photo);
 
-      setPhoto(imageUrl);
       setPreview(imageUrl);
       setUpdatedAt(data.updated_at || "");
     } catch (err) {
-      setError(
-        err.message || "Unable to load profile photo."
-      );
+      setError(err.message || "Unable to load profile photo.");
     } finally {
       setLoading(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    loadProfilePhoto();
+  }, [loadProfilePhoto]);
 
   const handlePhotoChange = (event) => {
     const file = event.target.files[0];
@@ -108,21 +103,17 @@ function ProfilePhotoEditor() {
 
       const imageUrl = getImageUrl(response.photo);
 
-      setPhoto(imageUrl);
       setPreview(imageUrl);
       setUpdatedAt(response.updated_at || "");
       setSelectedFile(null);
 
       setSuccess("Profile photo updated successfully!");
 
-      // Reload the saved image from the backend.
       await loadProfilePhoto();
-      setSuccess("Profile photo updated successfully!");
 
+      setSuccess("Profile photo updated successfully!");
     } catch (err) {
-      setError(
-        err.message || "Failed to update profile photo."
-      );
+      setError(err.message || "Failed to update profile photo.");
     } finally {
       setSaving(false);
     }
@@ -157,7 +148,6 @@ function ProfilePhotoEditor() {
 
       <Paper elevation={2} style={{ padding: 24 }}>
         <Box display="flex" flexDirection="column" alignItems="center">
-
           <Typography variant="h6" gutterBottom>
             Current Profile Photo
           </Typography>
@@ -210,10 +200,7 @@ function ProfilePhotoEditor() {
           </label>
 
           {selectedFile && (
-            <Typography
-              variant="body2"
-              style={{ marginTop: 12 }}
-            >
+            <Typography variant="body2" style={{ marginTop: 12 }}>
               Selected: {selectedFile.name}
             </Typography>
           )}
@@ -237,9 +224,7 @@ function ProfilePhotoEditor() {
           )}
 
           {success && (
-            <Typography
-              style={{ color: "green", marginTop: 20 }}
-            >
+            <Typography style={{ color: "green", marginTop: 20 }}>
               {success}
             </Typography>
           )}
@@ -260,7 +245,6 @@ function ProfilePhotoEditor() {
               {saving ? "Saving..." : "Save Profile Photo"}
             </Button>
           </Box>
-
         </Box>
       </Paper>
     </Box>
